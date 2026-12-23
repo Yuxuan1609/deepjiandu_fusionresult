@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简牍对读 · DeepJiandu 待考字候选</title>
+<meta name="description" content="在简牍图像上逐框核读 DeepJiandu 的 6,203 个待考字位，对比两组模型各自给出的 20 个候选，另有 24 张有标对照图。">
+<style>
+:root{--ink:#192e30;--soft:#526561;--pine:#145952;--rust:#a13b21;--line:#dadace;--paper:#fbfaf5;--song:"Songti SC","Noto Serif CJK SC","SimSun","Microsoft YaHei",serif}
+*{box-sizing:border-box}body{font:15px/1.55 "Microsoft YaHei",sans-serif;color:var(--ink);margin:0;background:var(--paper)}
+button,select,input,a{font:inherit;color:inherit}button,a,select{cursor:pointer}button,input,select{border:1px solid #c5cec4;background:#fffefa;border-radius:5px;padding:6px 11px}button:hover,a:hover,select:hover{color:var(--pine);border-color:var(--pine);background:#eff4ed}button:disabled{cursor:default;opacity:.4}
+:focus-visible{outline:3px solid #d98738;outline-offset:2px}
+button[aria-pressed=true],button[aria-current=true]{background:var(--pine);color:white;border-color:var(--pine)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--song)}small,.sub{color:var(--soft);font-size:13px}
+header{display:flex;align-items:center;gap:18px;padding:16px 3vw;border-bottom:1px solid var(--line);background:#fffefa}
+.seal{width:32px;height:36px;display:grid;place-items:center;font:23px var(--song);border-radius:4px;background:var(--rust);color:#fff}
+h1{font-size:24px;letter-spacing:.12em}header small{margin-right:auto;letter-spacing:.06em}header a{font-size:14px;text-underline-offset:4px}
+main{max-width:1500px;margin:auto;padding:0 3vw 25px}
+nav,#turn,#tools,.heading,#find,.line{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+nav{padding:17px 0}nav #turn{margin-left:auto}#query{width:145px}#go{font-size:14px}#where{min-width:82px;text-align:center;font-variant-numeric:tabular-nums}#error{color:var(--rust)}
+#work{display:grid;grid-template-columns: minmax(140px, .78fr) minmax(230px,1.1fr) minmax(440px,2.35fr);background:#fffefa;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+figure{margin:0;display:flex;flex-direction:column;min-width:0}
+#mini{background:#edece4}figcaption{display:flex;justify-content:space-between;align-items:center;gap:5px;font-size:13px;padding:11px 14px}
+#overview,#detail{position:relative;overflow:hidden;flex:1;min-height:440px;display:flex;justify-content:center;align-items:center}
+#overview{margin:0 12px 16px}
+#detail{background:#e0e1d8;margin-bottom:0}
+#detail canvas{position:absolute;inset:0;width:100%;height:100%}
+#frame{position:absolute}#frame img{width:100%;height:100%;display:block}
+#frame button{padding:0;position:absolute;border-radius:1px;background:#14605b18;border:1px solid #19635f;min-width:2px;min-height:2px}
+#frame .selected{outline:2px solid #fff6da;border:2px solid #c84322;background:#ff754316;z-index:1}
+#frame button:hover{background:#ffd06866}#zoom{-webkit-appearance:auto;width:85px;padding:0;accent-color:var(--pine)}
+#focus{background:#e0e1d8}#focus figcaption{background:#e8e9e0}
+article{padding:21px clamp(16px,2vw,32px);min-width:0}h2{font-size:26px}h3{font-size:18px}.heading{justify-content:space-between;margin-bottom:6px}
+#jump{max-width:160px}#positions{display:flex;flex-wrap:wrap;gap:5px;padding:12px 0 4px;max-height:118px;overflow:auto}#positions button{font-size:13px;min-width:32px;padding:3px 6px}
+#tools{margin:12px 0}#tools button{font-size:14px}#gt{color:var(--rust);font-size:15px}
+#text{background:#f6f3ea;max-height:135px;overflow:auto;line-height:1.65;letter-spacing:.08em;padding:8px;font:20px/1.7 var(--song);overflow-wrap:anywhere}
+#text mark{background:#f4d4bc;color:#942e16}#text button{padding:1px 4px;border:0;border-bottom:2px solid #ba5532;border-radius:0;background:transparent}
+#text button[aria-current=true]{background:var(--rust)}#text:empty{display:none}
+.rank{margin:14px 0}.rank .line{justify-content:space-between;margin-bottom:7px}
+.rack{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.glyph{position:relative;display:grid;place-items:center;aspect-ratio:1/1.1;background:#f4f2e9;border-radius:3px;padding:8px 0 0;font:clamp(21px,2vw,31px)/1 var(--song)}
+.glyph b{position:absolute;left:4px;top:3px;font:10px/1 sans-serif;color:#586860}
+.glyph.common{background:#e2eee7}.glyph.hit{box-shadow:inset 0 0 0 2px var(--rust);color:var(--rust)}
+#legend:before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;background:#d6e9dc;border:1px solid #bfd5c9}
+aside{font-size:14px;color:var(--soft);margin:16px 0}aside strong{color:var(--pine)}
+details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-size:16px;font-weight:bold}details p{margin:9px 0;max-width:960px}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px;margin:12px 0}td,th{text-align:right;padding:7px 10px;border-bottom:1px solid var(--line)}th{background:#ecf0e9}td:first-child,th:first-child{text-align:left}
+footer{border-top:1px solid var(--line);padding:16px 0;font-size:13px;color:var(--soft)}#score{overflow-x:auto}#notice{color:var(--rust)}
+@media(max-width:980px){header{gap:9px}nav #turn{margin-left:0}#work{grid-template-columns:1fr 1.6fr 4fr}article{padding:14px}.glyph{font-size:22px;aspect-ratio:1/1.25}#focus figcaption{flex-wrap:wrap}h2{font-size:22px}}
+@media(max-width:780px){header small{display:none}header{flex-wrap:wrap}header h1{margin-right:auto}header a{font-size:13px}#work{grid-template-columns:1fr 2fr}article{grid-column:1/-1}#overview,#detail{min-height:285px;height:39vh}figure{height:clamp(340px,49vh,490px)}#focus figcaption{flex-wrap:nowrap}.rack{gap:3px}.glyph{aspect-ratio:1/1.35;font-size:clamp(20px,5vw,27px)}#positions{max-height:90px}#query{width:128px}nav{gap:7px;padding:12px 0}button,select,input{padding:6px 8px}#turn{width:100%;justify-content:space-between}#find{width:100%}#query{flex:1}.glyph b{left:2px;top:2px;font-size:9px}}
+@media(max-width:430px){.rack{grid-template-columns:repeat(5,1fr)}.glyph{aspect-ratio:1.22;font-size:24px}.seal{display:none}#focus figcaption{font-size:12px}header h1{font-size:21px}}
+@media(min-width:781px) and (max-height:860px){
+header{padding-top:9px;padding-bottom:9px}nav{padding:10px 0}
+article{padding-top:13px;padding-bottom:14px}.rank{margin:9px 0}.rank .line{margin-bottom:5px}
+.glyph{height:clamp(40px,6.45vh,55px);aspect-ratio:auto;font-size:clamp(21px,3.1vh,27px)}
+#positions{padding-top:7px;max-height:82px}#tools{margin:8px 0}#text{max-height:92px;font:19px/1.5 var(--song)}
+h2{font-size:22px}aside{margin:11px 0}
+}
+@media(min-width:781px) and (max-width:1040px){.glyph{padding-top:10px;font-size:20px}.glyph b{left:2px;top:2px}}
+#sourceControl{display:inline-flex;align-items:center;gap:7px;color:var(--soft);font-size:14px}
+#sourceFilter{color:var(--ink);padding:7px 9px;font-size:14px}
+#sourceFilter:disabled{color:var(--soft);opacity:1;background:#efeee8;cursor:default}
+.idline{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+#source{border:1px solid transparent;border-radius:3px;font-size:13px;padding:2px 7px;white-space:nowrap;font-weight:600;letter-spacing:.04em}
+#source[data-split=train]{color:#784921;background:#f6ebdb;border-color:#ead3b4}
+#source[data-split=val]{color:#354f79;background:#eaf0f8;border-color:#ccd9e9}
+#source[data-split=test]{color:#15554e;background:#e4efe8;border-color:#c0dbc9}
+#jump{font-size:14px;max-width:193px}
+@media(max-width:780px){#sourceControl{flex:1}#sourceFilter{flex:1}#jump{max-width:100%}}
+#share{color:var(--pine);font-size:14px;border-color:#aeccc4}
+#copymsg{font-size:13px;color:var(--pine);overflow-wrap:anywhere}
+#sharewrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#caption{font-weight:600;color:#385b55}
+footer a,aside a{text-underline-offset:3px}
+footer p+p{margin-top:6px}
+@media(max-width:780px){header a{margin:1px 4px 0 0}header h1{flex:1 0 65%} #share{font-size:13px} #text{font-size:18px} #caption{font-size:12px}}
+@media(max-width:400px){#focus figcaption{flex-wrap:wrap}#overview,#detail{min-height:240px}}
+</style><body>
+<header><span class="seal">簡</span><h1>简牍对读</h1><small>DeepJiandu　/　候选字表</small><a href="#metrics" id="toc">三分区评估</a><a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/releases/tag/v1.0.0">无损版 ↓</a><a href="待考字.csv" download>待考字表 ↓</a><a href="有标抽样.csv" download>抽样表 ↓</a></header>
+<main><nav>
+<button id="unknown">待考原图</button><button id="known">有标对照</button>
+<label id="sourceControl">来源<select id="sourceFilter" aria-label="按来源筛选原图"></select></label>
+<form id="find"><input id="query" aria-label="按图号或图号和框序查找" placeholder="图号 或 2559/12"><button id="go">定位</button></form>
+<div id="turn"><button id="prev">‹ 上一图</button><span id="where"></span><button id="next">下一图 ›</button></div></nav>
+<div id="error" role="status"></div>
+<section id="work">
+<figure id="mini"><figcaption><span id="caption">压缩预览</span><a id="full" target="_blank" rel="noopener">整图 ↗</a></figcaption><div id="overview"><div id="frame"><img id="slip" alt="简牍原图"></div></div></figure>
+<figure id="focus"><figcaption>局部放大 <input id="zoom" aria-label="局部放大倍率" type="range" min="25" max="92" value="59"></figcaption><div id="detail"><canvas id="crop" aria-label="当前字框及周边笔画"></canvas></div></figure>
+<article>
+<div class="heading"><div class="idline"><h2 id="title"></h2><span id="source" aria-live="polite"></span></div><select id="jump" aria-label="切换原图"></select></div>
+<p class="sub" id="meta"></p><div id="positions"></div>
+<div id="tools"><button id="share" title="分享当前图和框序">复制本框链接</button><button id="toggle">查看原标</button><button id="pred">收起候选</button><strong id="gt"></strong></div>
+<div id="sharewrap"><span id="copymsg" role="status"></span></div><div id="text"></div>
+<div id="pool"><div id="lists"></div><p class="sub" id="legend"></p></div>
+<p id="notice" class="sub"></p></article></section>
+<aside><strong>推理时，目标字和邻字的人工释文都不作为语义输入。</strong> 字框沿用数据集标注，模型看目标字图，语言侧遮住中心字，邻文由机器预测。点「查看原标」仅切换显示。原标「□」不计分，榜首也须核读。<br>在线图使用有损压缩，细微笔画请回到<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/releases/tag/v1.0.0">无损版</a>核对。</aside>
+<details id="metrics"><summary>两版结果与使用说明</summary>
+<div id="score"></div>
+<p>实验 23 是实验 12 的简化消融版。每个字位结合笔画、同简写法、机器预测的邻文和文书用例，分别按综合支持程度降序列出 20 个不同的字。名次只在本榜内比较。两版共享部分信息，同选一个字也可能一起猜错。</p>
+<p>按有标字位逐字精确匹配，表外字与孤立字均保留。Top K 表示原标出现在前 K 位的比例。901 和 902 两个种子分别计分再平均，逐字榜统一展示 901。训练用过有标材料，检索排除当前图，验证部分参与过训练或选择。实验 23 同卷回测未获得新的盲测结果。</p>
+<p>测试集按整张图的墨迹分中位数分为三档，各抽 8 张，展示全部有标字位。墨迹档仅供选图。图号沿用文件名，框序从 1 开始。原标按 XML 顺序显示，多栏和断简请对照实图。图中有候选的框可点选，左右方向键切图，上下方向键切框。</p>
+<a href="三分区评估.csv" download>下载三分区评估表</a></details>
+<footer><p>原图与标注　Liu Yiran 等，2025，<a href="https://doi.org/10.57760/sciencedb.08560">DeepJiandu V2 · Science Data Bank</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>　在线图按原始尺寸转为有损 WebP 预览，定位框为浏览时叠加。候选及抽样由本项目生成。</p><p><strong>候选识读与对读系统 · Ynot &amp; 小夜蛾（拾年）</strong>　<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult">项目说明</a>　<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/issues">提供核读意见</a></p></footer>
+</main><script src="图录.js"></script>
+<script>
+const $=id=>document.getElementById(id), D=DATA.images, un=DATA.unknown, sample=DATA.selected;
+const section={train:'训练',val:'验证',test:'测试'};
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const fmt=n=>n.toLocaleString('en-US');
+let group=un,i=0,no=1,show=false,pred=true,loaded=false,visible=[];
+const bySource={all:un,...Object.fromEntries(Object.keys(section).map(k=>[k,un.filter(id=>D[id].split===k)]))};
+const sources=$('sourceFilter');
+let lastSource='all';
+function syncSource(){
+ const ref=group===sample;
+ const labels=ref?[['test',sample]]:Object.entries(bySource);
+ if(!ref)lastSource=labels.find(([,items])=>items===group)[0];
+ if(!sources.length||sources.disabled!==ref){
+  sources.innerHTML=labels.map(([key,items])=>'<option value="'+key+'">'+(key==='all'?'全部':section[key]+'集')+' · '+fmt(items.length)+' 图</option>').join('');
+  sources.disabled=ref
+ }
+ sources.value=ref?'test':lastSource;
+}
+const img=$('slip'),cur=()=>D[group[i]],row=()=>cur().boxes[no-1],keys=()=>cur().boxes.map((b,k)=>b.length>2?k+1:0).filter(Boolean);
+$('unknown').textContent='待考 · '+fmt(un.length)+' 图';$('known').textContent='有标对照 · '+sample.length+' 图';
+const score=DATA.table;
+$('score').innerHTML='<table><thead><tr>'+Object.keys(score[0]).map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+score.map(r=>'<tr>'+Object.values(r).map(t=>'<td>'+(section[t]||t)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+$('toc').onclick=e=>{e.preventDefault();$('metrics').open=true;$('metrics').scrollIntoView()};
+$('share').onclick=async()=>{
+ const url='https://yuxuan1609.github.io/deepjiandu_fusionresult/#'+group[i]+'/'+no;
+ try{await navigator.clipboard.writeText(url);$('copymsg').textContent='已复制图 '+group[i]+' 第 '+no+' 框的在线链接'}
+ catch{$('copymsg').textContent='在线链接　'+url}
+};
+function locate(){
+ if(!loaded)return;
+ const [w,h]=cur().size,box=$('overview'),s=Math.min(box.clientWidth/w,box.clientHeight/h);
+ Object.assign($('frame').style,{width:w*s+'px',height:h*s+'px'});
+ let cv=$('crop'),area=$('detail'),dpr=window.devicePixelRatio||1;
+ const W=area.clientWidth,H=area.clientHeight;
+ cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+ const c=cv.getContext('2d');c.scale(dpr,dpr);
+ const [l,t,r,b]=row()[1],a=r-l+1,z=b-t+1;
+ const k=Math.min(W/a,H/z)*Number($('zoom').value)/100;
+ const X=(W-a*k)/2,Y=(H-z*k)/2;
+ c.drawImage(img,X-(l-1)*k,Y-(t-1)*k,w*k,h*k);
+ c.strokeStyle='#fff8e9';c.lineWidth=4;c.strokeRect(X-2,Y-2,a*k+4,z*k+4);
+ c.strokeStyle='#b13c19';c.lineWidth=2;c.strokeRect(X-2,Y-2,a*k+4,z*k+4)
+}
+function render(){
+ const doc=cur(),[gt,bb,a,b,run]=row(),id=group[i],flag=gt==='□';
+ $('title').textContent='图 '+id+' · 第 '+no+' 框';
+ $('copymsg').textContent='';
+ document.title='图 '+id+' · 第 '+no+' 框 | DeepJiandu 简牍对读';
+ if(location.protocol==='https:'||location.protocol==='http:'){
+  const hash='#'+id+'/'+no;
+  if(location.hash!==hash)history.replaceState(null,'',hash)
+ }
+ $('source').textContent='来源 · '+section[doc.split]+'集';
+ $('source').dataset.split=doc.split;
+ $('meta').textContent=[doc.boxes.length+' 框',doc.boxes.filter(e=>e[0]==='□').length+' 处待考',doc.tier?'全图墨迹'+doc.tier:'',flag?(run===1?'单缺':run+' 字连缺'):'有标对照'].filter(Boolean).join('　');
+ $('positions').innerHTML=visible.map(j=>'<button aria-current="'+(j===no)+'" data-n="'+j+'" title="第 '+j+' 框">'+j+(doc.boxes[j-1][0]==='□'?' □':'')+'</button>').join('');
+ const active=$('positions').querySelector('[aria-current=true]');
+ if(active)$('positions').scrollTop=active.offsetTop-$('positions').firstElementChild.offsetTop-26;
+ $('toggle').textContent=show?'收起原标':'查看原标';$('toggle').setAttribute('aria-pressed',show);
+ $('pred').textContent=pred?'收起候选':'查看候选';$('pool').hidden=!pred;
+ $('gt').textContent=flag?'原标 □ · 待核':show?'原标 '+gt:'原标已遮';
+ $('text').innerHTML=show?doc.boxes.map(([c,,x],j)=>x?'<button aria-current="'+(j===no-1)+'" title="第 '+(j+1)+' 框" data-n="'+(j+1)+'">'+safe(c)+'</button>':safe(c)).join(''):'';
+ const common=new Set(a.filter(c=>b.includes(c)));
+ $('lists').innerHTML=[a,b].map((x,j)=>{
+ const pos=x.indexOf(gt)+1;
+ const label=show&&!flag?(pos?'原标第 '+pos+' 位':'原标在榜外'):'前二十位';
+ return '<div class="rank"><div class="line"><h3>实验 '+(j?'23':'12')+'</h3><small>'+label+'</small></div><div class="rack">'+x.map((c,l)=>'<span class="glyph'+(common.has(c)?' common':'')+(show&&gt===c?' hit':'')+'"><b>'+(l+1)+'</b>'+safe(c)+'</span>').join('')+'</div></div>';
+ }).join('');
+ $('legend').textContent='两榜共有 '+common.size+' 字，浅绿标出。'+(show&&!flag?'红框为原标。':'名次从左向右、从上到下。');
+ $('notice').textContent=[id==='1302'?'XML 宽度与实图不同，位置已按原图复核。':'',flag&&run>1?'各框独立预测，首选连写未经核定。':''].filter(Boolean).join(' ');
+ for(const el of $('frame').querySelectorAll('button'))el.classList.toggle('selected',Number(el.dataset.n)===no);
+ locate()
+}
+function move(list,index,num){
+ if(index<0||index>=list.length)return;
+ const change=group!==list;
+ group=list;i=index;const doc=cur(),id=group[i],[w,h]=doc.size;
+ $('error').textContent='';
+ syncSource();
+ visible=keys();no=num||visible.find(n=>(doc.boxes[n-1][0]==='□')===(group!==sample))||visible[0];
+ if(!visible.includes(no)){no=visible[0];$('error').textContent='该框未入选，已定位本图首个有候选的字框。'}
+ $('unknown').setAttribute('aria-pressed',group!==sample);
+ $('known').setAttribute('aria-pressed',group===sample);
+ $('where').textContent=(i+1)+' / '+fmt(group.length);$('prev').disabled=i===0;$('next').disabled=i===group.length-1;
+ if(change||!$('jump').length)$('jump').innerHTML=group.map((v,k)=>'<option value="'+k+'">图 '+v+' · '+section[D[v].split]+'集'+(group===sample?' · '+D[v].tier:'')+'</option>').join('');
+ $('jump').value=i;
+ const path='preview/'+id+'.webp';
+ const frame=$('frame');frame.querySelectorAll('button').forEach(el=>el.remove());
+ for(const j of visible){
+ const [l,t,r,b]=doc.boxes[j-1][1],button=document.createElement('button');
+ button.dataset.n=j;button.title='第 '+j+' 框';button.setAttribute('aria-label',button.title);
+ Object.assign(button.style,{left:100*(l-1)/w+'%',top:100*(t-1)/h+'%',width:100*(r-l+1)/w+'%',height:100*(b-t+1)/h+'%'});
+ frame.append(button)
+ }
+ loaded=false;$('crop').width=0;
+ img.onload=()=>{loaded=true;locate()};img.onerror=()=>{$('error').textContent='预览图加载失败，请刷新页面或下载无损版。'};
+ $('full').href=path;img.alt='图 '+id;img.src=path;render()
+}
+function search(value){
+ const m=value.trim().match(/^(?:图\s*)?(\d+)(?:\s*[/／-]\s*(\d+))?$/);
+ if(!m||!D[m[1]]){$('error').textContent='未找到该图。可输入待考或抽样图号，例如 1306。';return}
+ const id=m[1],num=m[2]?Number(m[2]):undefined;
+ let list=group.includes(id)?group:!un.includes(id)?sample:(lastSource==='all'?un:bySource[D[id].split]);
+ if(num&&sample.includes(id)&&D[id].boxes[num-1]?.[0]!=='□')list=sample;
+ else if(num&&D[id].boxes[num-1]?.[0]==='□'&&un.includes(id)&&list===sample)list=un;
+ move(list,list.indexOf(id),num)
+}
+$('find').onsubmit=e=>{e.preventDefault();search($('query').value)};
+$('jump').onchange=e=>move(group,Number(e.target.value));
+$('prev').onclick=()=>move(group,i-1);$('next').onclick=()=>move(group,i+1);
+sources.onchange=()=>{
+ const list=bySource[sources.value],idx=list.indexOf(group[i]);
+ move(list,Math.max(0,idx),idx<0?undefined:no)
+};
+$('known').onclick=()=>move(sample,0);$('unknown').onclick=()=>move(bySource[lastSource],0);
+$('toggle').onclick=()=>{show=!show;render()};$('pred').onclick=()=>{pred=!pred;render()};
+$('zoom').oninput=locate;
+for(const area of ['frame','positions','text'])$(area).onclick=e=>{const j=Number(e.target.dataset.n);if(j&&visible.includes(j)){no=j;render()}};
+document.addEventListener('keydown',e=>{
+ if(['INPUT','SELECT'].includes(e.target.tagName)||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){move(group,i+(e.key==='ArrowLeft'?-1:1));return}
+ no=visible[visible.indexOf(no)+(e.key==='ArrowUp'?-1:1)]||no;render()
+});
+new ResizeObserver(locate).observe($('detail'));new ResizeObserver(locate).observe($('overview'));
+function openLocation(){
+ const initial=location.hash.slice(1);
+ if(/^\d/.test(initial)){
+   search(initial);
+   if(visible.length)return;
+ }
+ move(un,un.indexOf('1306'),17);
+ if(initial==='metrics'){$('metrics').open=true;$('metrics').scrollIntoView()}
+}
+openLocation();
+window.addEventListener('hashchange',openLocation);
+</script></body></html>
