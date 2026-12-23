@@ -2,7 +2,7 @@
 
 原标作「□」的地方，还有哪些字值得回到墨迹上核对？这里收录 **6,203 个待考字位**，每处并列两份各 20 字的候选。另有 24 张有标原图可供对照。
 
-**[打开在线对读页](https://yuxuan1609.github.io/deepjiandu_fusionresult/)**　·　[下载完整无损版](https://github.com/Yuxuan1609/deepjiandu_fusionresult/releases/tag/v1.0.0)　·　[待考字表](待考字.csv)　·　[有标抽样](有标抽样.csv)　·　[三分区评估](三分区评估.csv)
+**[打开在线对读页](https://yuxuan1609.github.io/deepjiandu_fusionresult/)**　·　[下载完整无损版](https://github.com/Yuxuan1609/deepjiandu_fusionresult/releases/latest)　·　[待考字表](待考字.csv)　·　[有标抽样](有标抽样.csv)　·　[三分区评估](三分区评估.csv)
 
 在线版使用原尺寸 WebP 压缩预览，逐图加载。核对细微笔画时，建议下载无损版。页面上可复制当前字框的链接。
 
@@ -57,4 +57,4 @@ Top K 表示前 K 位中包含原标的字位比例。按原字符精确匹配�
 
 [数据论文 · Scientific Data](https://www.nature.com/articles/s41597-025-04716-3)　·　[数据集登记记录](https://www.scidb.cn/detail?dataSetId=7f627b99d06e4430a5e5d21b20614b46)
 
-**候选识读与对读系统 · Ynot & 小夜蛾（拾年）**
+**候选识读与对读系统 · Ynot & 小夜蛾（拾年） & 小鸮（栖光）**

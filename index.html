@@ -72,7 +72,7 @@ footer p+p{margin-top:6px}
 @media(max-width:780px){header a{margin:1px 4px 0 0}header h1{flex:1 0 65%} #share{font-size:13px} #text{font-size:18px} #caption{font-size:12px}}
 @media(max-width:400px){#focus figcaption{flex-wrap:wrap}#overview,#detail{min-height:240px}}
 </style><body>
-<header><span class="seal">簡</span><h1>简牍对读</h1><small>DeepJiandu　/　候选字表</small><a href="#metrics" id="toc">三分区评估</a><a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/releases/tag/v1.0.0">无损版 ↓</a><a href="待考字.csv" download>待考字表 ↓</a><a href="有标抽样.csv" download>抽样表 ↓</a></header>
+<header><span class="seal">簡</span><h1>简牍对读</h1><small>DeepJiandu　/　候选字表</small><a href="#metrics" id="toc">三分区评估</a><a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/releases/latest">无损版 ↓</a><a href="待考字.csv" download>待考字表 ↓</a><a href="有标抽样.csv" download>抽样表 ↓</a></header>
 <main><nav>
 <button id="unknown">待考原图</button><button id="known">有标对照</button>
 <label id="sourceControl">来源<select id="sourceFilter" aria-label="按来源筛选原图"></select></label>
@@ -89,14 +89,14 @@ footer p+p{margin-top:6px}
 <div id="sharewrap"><span id="copymsg" role="status"></span></div><div id="text"></div>
 <div id="pool"><div id="lists"></div><p class="sub" id="legend"></p></div>
 <p id="notice" class="sub"></p></article></section>
-<aside><strong>推理时，目标字和邻字的人工释文都不作为语义输入。</strong> 字框沿用数据集标注，模型看目标字图，语言侧遮住中心字，邻文由机器预测。点「查看原标」仅切换显示。原标「□」不计分，榜首也须核读。<br>在线图使用有损压缩，细微笔画请回到<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/releases/tag/v1.0.0">无损版</a>核对。</aside>
+<aside><strong>推理时，目标字和邻字的人工释文都不作为语义输入。</strong> 字框沿用数据集标注，模型看目标字图，语言侧遮住中心字，邻文由机器预测。点「查看原标」仅切换显示。原标「□」不计分，榜首也须核读。<br>在线图使用有损压缩，细微笔画请回到<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/releases/latest">无损版</a>核对。</aside>
 <details id="metrics"><summary>两版结果与使用说明</summary>
 <div id="score"></div>
 <p>实验 23 是实验 12 的简化消融版。每个字位结合笔画、同简写法、机器预测的邻文和文书用例，分别按综合支持程度降序列出 20 个不同的字。名次只在本榜内比较。两版共享部分信息，同选一个字也可能一起猜错。</p>
 <p>按有标字位逐字精确匹配，表外字与孤立字均保留。Top K 表示原标出现在前 K 位的比例。901 和 902 两个种子分别计分再平均，逐字榜统一展示 901。训练用过有标材料，检索排除当前图，验证部分参与过训练或选择。实验 23 同卷回测未获得新的盲测结果。</p>
 <p>测试集按整张图的墨迹分中位数分为三档，各抽 8 张，展示全部有标字位。墨迹档仅供选图。图号沿用文件名，框序从 1 开始。原标按 XML 顺序显示，多栏和断简请对照实图。图中有候选的框可点选，左右方向键切图，上下方向键切框。</p>
 <a href="三分区评估.csv" download>下载三分区评估表</a></details>
-<footer><p>原图与标注　Liu Yiran 等，2025，<a href="https://doi.org/10.57760/sciencedb.08560">DeepJiandu V2 · Science Data Bank</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>　在线图按原始尺寸转为有损 WebP 预览，定位框为浏览时叠加。候选及抽样由本项目生成。</p><p><strong>候选识读与对读系统 · Ynot &amp; 小夜蛾（拾年）</strong>　<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult">项目说明</a>　<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/issues">提供核读意见</a></p></footer>
+<footer><p>原图与标注　Liu Yiran 等，2025，<a href="https://doi.org/10.57760/sciencedb.08560">DeepJiandu V2 · Science Data Bank</a>　<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>　在线图按原始尺寸转为有损 WebP 预览，定位框为浏览时叠加。候选及抽样由本项目生成。</p><p><strong>候选识读与对读系统 · Ynot &amp; 小夜蛾（拾年） &amp; 小鸮（栖光）</strong>　<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult">项目说明</a>　<a href="https://github.com/Yuxuan1609/deepjiandu_fusionresult/issues">提供核读意见</a></p></footer>
 </main><script src="图录.js"></script>
 <script>
 const $=id=>document.getElementById(id), D=DATA.images, un=DATA.unknown, sample=DATA.selected;
